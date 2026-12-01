@@ -78,7 +78,9 @@ Building
 Building requires a Java JDK and [Apache Maven](https://maven.apache.org/).
 The required Java version is found in the `pom.xml` as the `maven.compiler.source` property.
 
-From a command shell, run `mvn` without arguments to invoke the default Maven goal to run all tests and checks.
+From a command shell, run `mvn test` to compile the project and execute all unit tests.
+
+To run the complete build, including all tests and additional quality checks, run `mvn` without arguments. This invokes the default Maven goal.
 
 Contributing
 ------------
