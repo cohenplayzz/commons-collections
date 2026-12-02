@@ -37,6 +37,22 @@ import org.apache.commons.collections4.FunctorException;
  */
 public class InstantiateFactory<T> implements Factory<T> {
 
+    private static boolean hasMissmatchedParameters(final Class<?>[] paramTypes, final Object[] args){
+        if (paramTypes != null && args == null) {
+            return true;
+        }
+        if (paramTypes == null && args != null) {
+            return true;
+        }
+        if (paramTypes != null && args != null) {
+            if (paramTypes.length != args.length) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     /**
      * Factory method that performs validation.
      *
@@ -52,9 +68,7 @@ public class InstantiateFactory<T> implements Factory<T> {
                                                     final Class<?>[] paramTypes,
                                                     final Object[] args) {
         Objects.requireNonNull(classToInstantiate, "classToInstantiate");
-        if (paramTypes == null && args != null
-            || paramTypes != null && args == null
-            || paramTypes != null && args != null && paramTypes.length != args.length) {
+        if (hasMissmatchedParameters(paramTypes, args)) {
             throw new IllegalArgumentException("Parameter types must match the arguments");
         }
 
