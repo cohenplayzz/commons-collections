@@ -141,7 +141,8 @@ public class ArrayStack<E> extends ArrayList<E> {
         int n = 1; // Current distance
         while (i >= 0) {
             final Object current = get(i);
-            if (object == null && current == null || object != null && object.equals(current)) {
+            boolean macthOrNull = (object == null && current == null) || object != null && object.equals(current);
+            if (macthOrNull) {
                 return n;
             }
             i--;
