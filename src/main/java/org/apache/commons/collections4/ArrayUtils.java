@@ -77,16 +77,24 @@ final class ArrayUtils {
             startIndex = 0;
         }
         if (objectToFind == null) {
-            for (int i = startIndex; i < array.length; i++) {
-                if (array[i] == null) {
-                    return i;
-                }
+            return nullIndexOF(array, null, startIndex);
+        }
+        return nonNullIndexOF(array, objectToFind, startIndex);
+    }
+
+    static int nonNullIndexOF(final Object[] array, final Object objectToFind, int startIndex) {
+        for (int i = startIndex; i < array.length; i++) {
+            if (objectToFind.equals(array[i])) {
+                return i;
             }
-        } else {
-            for (int i = startIndex; i < array.length; i++) {
-                if (objectToFind.equals(array[i])) {
-                    return i;
-                }
+        }
+        return CollectionUtils.INDEX_NOT_FOUND;
+    }
+
+    static int nullIndexOF(final Object[] array, final Object objectToFind, int startIndex) {
+        for (int i = startIndex; i < array.length; i++) {
+            if (array[i] == null) {
+                return i;
             }
         }
         return CollectionUtils.INDEX_NOT_FOUND;
